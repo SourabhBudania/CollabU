@@ -15,6 +15,33 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
+alter table public.profiles add column if not exists bio text default '';
+alter table public.profiles add column if not exists avatar_url text;
+alter table public.profiles add column if not exists campus text default '';
+alter table public.profiles add column if not exists role text default '';
+alter table public.profiles add column if not exists availability text default 'Open to collaborate';
+alter table public.profiles add column if not exists portfolio_links text[] default '{}';
+
+create or replace function public.handle_new_user()
+returns trigger as $$
+begin
+  insert into public.profiles (id, name, campus, role)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'name', split_part(new.email, '@', 1), 'Student'),
+    '',
+    'Student builder'
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$ language plpgsql security definer;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
 create table if not exists public.skills (
   id uuid primary key default gen_random_uuid(),
   name text not null unique,

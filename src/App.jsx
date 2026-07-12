@@ -84,6 +84,12 @@ function App() {
 
         if (error) throw error;
 
+        if (!data.session) {
+          setAuthError('Account created! Check your email for a confirmation link before logging in.');
+          setAuthLoading(false);
+          return;
+        }
+
         if (data.user) {
           const { error: profileError } = await supabase.from('profiles').upsert({
             id: data.user.id,
@@ -93,12 +99,6 @@ function App() {
           });
 
           if (profileError) throw profileError;
-        }
-
-        if (!data.session) {
-          setAuthError('Account created! Check your email for a confirmation link before logging in.');
-          setAuthLoading(false);
-          return;
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -1377,17 +1377,15 @@ function ProfilePage({ user }) {
   const [allDbSkills, setAllDbSkills] = useState([]);
 
   useEffect(() => {
-    if (profile) {
-      setForm({
-        name: profile.name || '',
-        bio: profile.bio || '',
-        campus: profile.campus || '',
-        role: profile.role || '',
-        availability: profile.availability || 'Open to collaborate',
-        portfolio: (profile.portfolio_links || []).join(', '),
-      });
-    }
-  }, [profile]);
+    setForm({
+      name: profile?.name || user?.name || '',
+      bio: profile?.bio || '',
+      campus: profile?.campus || user?.campus || '',
+      role: profile?.role || user?.role || '',
+      availability: profile?.availability || 'Open to collaborate',
+      portfolio: (profile?.portfolio_links || []).join(', '),
+    });
+  }, [profile, user]);
 
   useEffect(() => {
     if (isSupabaseConfigured) {
@@ -1399,20 +1397,31 @@ function ProfilePage({ user }) {
 
   const handleSave = async (event) => {
     event.preventDefault();
-    if (!isSupabaseConfigured || !user?.id) return;
+    if (!isSupabaseConfigured) {
+      setMessage('Error: Supabase is not connected, so profile details cannot be saved.');
+      return;
+    }
+    if (!user?.id) {
+      setMessage('Error: Please log in again before saving your profile.');
+      return;
+    }
     setSaving(true);
     setMessage('');
     try {
       const sb = requireSupabase();
-      const { error } = await sb.from('profiles').update({
-        name: form.name, bio: form.bio, campus: form.campus, role: form.role,
+      const { error } = await sb.from('profiles').upsert({
+        id: user.id,
+        name: form.name.trim() || user.name || user.email?.split('@')[0] || 'Student',
+        bio: form.bio,
+        campus: form.campus,
+        role: form.role,
         availability: form.availability,
         portfolio_links: form.portfolio.split(',').map(s => s.trim()).filter(Boolean),
-      }).eq('id', user.id);
+      }, { onConflict: 'id' });
       if (error) throw error;
       setMessage('Profile saved!');
       setEditing(false);
-      refresh();
+      await refresh();
     } catch (err) { setMessage('Error: ' + err.message); }
     finally { setSaving(false); }
   };
