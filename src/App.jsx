@@ -280,7 +280,9 @@ function AuthModal({ mode, error, loading, onModeChange, onClose, onSubmit }) {
         </p>
         {!isSupabaseConfigured && (
           <div className="auth-config-note">
-            Demo mode: add Supabase keys in `.env.local` to save real users on the server.
+            {isSignup
+              ? 'Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your Vercel/Hostinger environment variables to save real users.'
+              : 'Login requires Supabase keys. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your hosting environment variables.'}
           </div>
         )}
         {error && (
