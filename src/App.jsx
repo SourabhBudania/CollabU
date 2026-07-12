@@ -329,68 +329,125 @@ function AuthModal({ mode, error, loading, onModeChange, onClose, onSubmit }) {
 
 function LandingPage() {
   const { projects } = useProjects();
-  const featured = projects.slice(0, 4);
+  const featured = projects.slice(0, 3);
 
   return (
-    <>
-      <section className="hero">
-        <span className="soft-blob blob-one" />
-        <span className="soft-blob blob-two" />
-        <span className="soft-blob blob-three" />
-        <div className="hero-copy">
-          <h1>Bring Ideas to Life</h1>
-          <p className="hero-text">Connect with peers. Collaborate. Create.</p>
-          <div className="hero-actions">
-            <NavLink className="primary-button link-button" to="/discover">
-              Explore Projects
-            </NavLink>
-            <NavLink className="ghost-button link-button" to="/find-skills">
-              Find Skills
-            </NavLink>
+    <div className="landing-page">
+      <section className="landing-hero texture-grid">
+        <div className="landing-wrap landing-hero-grid">
+          <div>
+            <span className="landing-eyebrow">the campus board, but it actually works</span>
+            <h1>
+              Got an idea?<br />Find who's <span className="landing-underline">building</span> it with you.
+            </h1>
+            <p className="landing-lede">
+              CollabU is where students pin project ideas, browse what others are building, and put together a team that actually ships.
+            </p>
+            <div className="landing-ctas">
+              <NavLink className="landing-btn landing-btn-primary" to="/dashboard">Post your idea -&gt;</NavLink>
+              <NavLink className="landing-btn landing-btn-ghost" to="/discover">Browse the board</NavLink>
+            </div>
+            <div className="landing-stats">
+              <div><strong>1,200+</strong><span>ideas pinned</span></div>
+              <div><strong>340</strong><span>teams formed</span></div>
+              <div><strong>60+</strong><span>campuses</span></div>
+            </div>
+          </div>
+
+          <div className="pin-board" aria-hidden="true">
+            <article className="pin-card pin-card-one">
+              <span className="pin-head" />
+              <span className="pin-tag">need: designer</span>
+              <h4>Campus food-waste tracker app</h4>
+              <p>React Native + a Sunday afternoon. Half-built, needs UI love.</p>
+              <div className="pin-meta"><span className="mini-avatar-stack"><i /><i /><i /></span>2 collaborators</div>
+            </article>
+            <article className="pin-card pin-card-two">
+              <span className="pin-head" />
+              <span className="pin-tag">need: backend</span>
+              <h4>Peer-tutoring booking tool</h4>
+              <p>Figma's done. Need someone who actually likes Postgres.</p>
+              <div className="pin-meta"><span className="mini-avatar-stack"><i /><i /></span>1 collaborator</div>
+            </article>
+            <article className="pin-card pin-card-three">
+              <span className="pin-head" />
+              <span className="pin-tag">shipped</span>
+              <h4>Dorm laundry-machine tracker</h4>
+              <p>Live on 4 campuses. Started as a CollabU pin in March.</p>
+              <div className="pin-meta"><span className="mini-avatar-stack"><i /><i /><i /></span>3 collaborators</div>
+            </article>
+            <article className="pin-card pin-card-four">
+              <span className="pin-head" />
+              <span className="pin-tag">need: editor</span>
+              <h4>Short-form dept. recruiting videos</h4>
+              <p>Premiere/AE skills wanted. Real brief, real deadline.</p>
+              <div className="pin-meta"><span className="mini-avatar-stack"><i /></span>1 collaborator</div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section className="section-block categories-strip">
-        <div className="strip-inner">
-          <span className="trusted-text">Popular Skills:</span>
-          <NavLink className="pill-badge" to="/discover?search=React">React</NavLink>
-          <NavLink className="pill-badge" to="/discover?search=Figma">UI Design</NavLink>
-          <NavLink className="pill-badge" to="/discover?search=Editing">Video Editing</NavLink>
-          <NavLink className="pill-badge" to="/discover?search=Supabase">Backend</NavLink>
-          <NavLink className="pill-badge" to="/discover?search=Branding">Marketing</NavLink>
+      <section className="landing-strip">
+        <div className="landing-wrap">
+          Trusted by builders at <strong>NIT Trichy</strong> · <strong>MBM University</strong> · <strong>IIT Bombay</strong> · <strong>BITS Pilani</strong> · <strong>Christ University</strong>
         </div>
       </section>
 
-      <section className="section-block">
-        <div className="section-heading">
-          <h2>How It Works</h2>
-          <p className="section-subtitle">Three simple steps to turn your ideas into reality</p>
-        </div>
-        <div className="steps-grid">
-          <Step number="01" title="Post an Idea" text="Share your project or problem. Invite students to join you." />
-          <Step number="02" title="Match Skills" text="Find the right collaborators among students with matching skills." />
-          <Step number="03" title="Build Projects" text="Collaborate online, track progress, and launch together." />
+      <section className="landing-section" id="how">
+        <div className="landing-wrap">
+          <div className="landing-section-head">
+            <span className="landing-kicker">how it works</span>
+            <h2>Three steps. No group project horror stories.</h2>
+            <p>Post what you're building, see who's around, and pick a crew that's actually committed.</p>
+          </div>
+          <div className="landing-steps">
+            <article><span>01</span><h3>Pin your idea</h3><p>Write what you're building, what skills you need, and how much time it'll take.</p></article>
+            <article><span>02</span><h3>Browse the board</h3><p>Filter by skill, campus, or time commitment. See profiles and past work.</p></article>
+            <article><span>03</span><h3>Build, then show it off</h3><p>Match, kick off, and ship. Finished projects become proof for your next team.</p></article>
+          </div>
         </div>
       </section>
 
-      <section className="section-block divider-top">
-        <div className="section-heading">
-          <h2>Peer-led projects looking for support</h2>
-          <p className="section-subtitle">Explore a few of our featured student-led drafts on campus.</p>
-        </div>
-        <div className="horizontal-cards" aria-label="Featured projects carousel">
-          {featured.map((project) => (
-            <ProjectCard key={project.id} project={project} compact />
-          ))}
-        </div>
-        <div className="center-cta">
-          <NavLink className="ghost-button link-button" to="/discover">
-            Browse all active boards →
-          </NavLink>
+      <section className="landing-section texture-grid" id="board">
+        <div className="landing-wrap">
+          <div className="landing-section-head">
+            <span className="landing-kicker">live on the board right now</span>
+            <h2>Ideas looking for a crew</h2>
+            <p>A small sample of what's currently pinned. New ideas go up every day.</p>
+          </div>
+          <div className="landing-board-grid">
+            {featured.map((project) => (
+              <article className="landing-project-note" key={project.id}>
+                <span className="pin-head" />
+                <span className="pin-tag">need: {project.needs[0] || 'teammate'}</span>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="note-meta"><span>{project.category} · {project.stage}</span><span>{project.posted}</span></div>
+              </article>
+            ))}
+          </div>
+          <div className="landing-center-cta">
+            <NavLink className="landing-btn landing-btn-ghost" to="/discover">Browse all active boards -&gt;</NavLink>
+          </div>
         </div>
       </section>
-    </>
+
+      <section className="landing-quote" id="stories">
+        <div>
+          <p>"I pinned a half-finished idea on a Tuesday night. By Friday I had two collaborators and an actual roadmap. We shipped six weeks later."</p>
+          <cite>- Third-year CS student, pinned on CollabU</cite>
+        </div>
+      </section>
+
+      <section className="landing-cta" id="join">
+        <div className="landing-wrap">
+          <span className="landing-kicker">ready when you are</span>
+          <h2>Your idea doesn't need to be finished.<br />It just needs a pin.</h2>
+          <p>Post it in two minutes. The board does the rest.</p>
+          <NavLink className="landing-btn landing-btn-primary" to="/dashboard">Post your idea -&gt;</NavLink>
+        </div>
+      </section>
+    </div>
   );
 }
 
